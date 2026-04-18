@@ -1,0 +1,540 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexTrade | The Future of Intelligent Trading</title>
+    <meta name="description"
+        content="Experience high-performance trading with NexTrade. Advanced analytics, lightning-fast execution, and institutional-grade security for Crypto and Forex.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="glow-bg"></div>
+
+    <nav id="navbar">
+        <div class="container nav-content">
+            <div class="logo">
+                <span class="logo-icon">▲</span>
+                <span class="logo-text">Nex<span>Trade</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#markets">Markets</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#security">Security</a></li>
+                <li><a href="#about">About</a></li>
+            </ul>
+            <div class="nav-auth">
+                <button class="btn secondary" onclick="toggleModal('login-modal')">Login</button>
+                <button class="btn primary highlight-glow" onclick="toggleModal('register-modal')">Get Started</button>
+            </div>
+            <div class="mobile-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-image-overlay">
+            <img src="hero-bg.png" alt="Trading Terminal" class="hero-bg-img">
+        </div>
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <div class="badge">Next Generation Trading</div>
+                <h1>Trade the Future <br><span class="gradient-text">Without Limits</span></h1>
+                <p>Unlock professional-grade trading tools for Crypto, Forex, and Stocks. Lightning-fast execution meets
+                    military-grade security.</p>
+                <div class="hero-actions">
+                    <button class="btn primary btn-large" onclick="toggleModal('register-modal')">Start Trading
+                        Now</button>
+                    <button class="btn glass btn-large">View Live Demo</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-value">$4.2B+</span>
+                        <span class="stat-label">Volume</span>
+                    </div>
+                    <div class="stat-item border-left">
+                        <span class="stat-value">0.01s</span>
+                        <span class="stat-label">Latency</span>
+                    </div>
+                    <div class="stat-item border-left">
+                        <span class="stat-value">250+</span>
+                        <span class="stat-label">Assets</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="glass-card main-chart-card">
+                    <div class="card-header">
+                        <div class="asset-info">
+                            <span class="asset-symbol">BTC/USDT</span>
+                            <span class="price-up">$64,231.50 (+2.4%)</span>
+                        </div>
+                        <div class="chart-controls">
+                            <span>1H</span>
+                            <span>1D</span>
+                            <span class="active">1W</span>
+                        </div>
+                    </div>
+                    <div class="real-chart-container" id="hero-chart">
+                        <!-- TradingView Widget BEGIN -->
+                        <div class="tradingview-widget-container">
+                            <div class="tradingview-widget-container__widget"></div>
+                            <script type="text/javascript"
+                                src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js"
+                                async>
+                                    {
+                                        "autosize": true,
+                                            "symbol": "BINANCE:BTCUSDT",
+                                                "interval": "1H",
+                                                    "timezone": "Etc/UTC",
+                                                        "theme": "dark",
+                                                            "style": "3",
+                                                                "locale": "en",
+                                                                    "enable_publishing": false,
+                                                                        "hide_top_toolbar": true,
+                                                                            "hide_legend": true,
+                                                                                "save_image": false,
+                                                                                    "container_id": "tradingview_chart"
+                                    }
+                                </script>
+                        </div>
+                        <!-- TradingView Widget END -->
+                    </div>
+                </div>
+                <div class="floating-elements">
+                    <div class="float-card glass secondary-float">
+                        <div class="icon-box">⚡</div>
+                        <div>
+                            <p class="float-title">Fast Execution</p>
+                            <p class="float-sub">Instant fills</p>
+                        </div>
+                    </div>
+                    <div class="float-card glass tertiary-float">
+                        <div class="icon-box">🔒</div>
+                        <div>
+                            <p class="float-title">Secure Cold Storage</p>
+                            <p class="float-sub">Non-custodial</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <section id="dashboard" class="trading-dashboard">
+        <div class="container dashboard-grid">
+            <!-- Portfolio Overview Card -->
+            <div class="glass-card portfolio-card reveal">
+                <div class="card-header">
+                    <h3>Your Portfolio</h3>
+                    <span class="badge">Live</span>
+                </div>
+                <div class="portfolio-stats">
+                    <div class="main-balance">
+                        <span class="label">Total Balance</span>
+                        <h2 id="total-balance">$10,000.00</h2>
+                    </div>
+                    <div class="stat-row">
+                        <div class="mini-stat">
+                            <span class="label">Invested</span>
+                            <span id="invested-amount" class="value">$0.00</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="label">Profit/Loss</span>
+                            <span id="total-pl" class="value profit-up">+$0.00 (0%)</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="holdings-list" id="holdings-container">
+                    <p class="empty-msg">No active trades. Start trading to see your holdings.</p>
+                </div>
+            </div>
+
+            <!-- Trading Interface Card -->
+            <div class="glass-card trading-interface reveal">
+                <div class="card-header">
+                    <h3>Trade Assets</h3>
+                    <div class="tab-controls">
+                        <button class="tab-btn active" id="crypto-tab">Crypto</button>
+                        <button class="tab-btn" id="stocks-tab">Stocks</button>
+                    </div>
+                </div>
+                <div class="trading-form">
+                    <div class="input-group">
+                        <label>Select Asset</label>
+                        <select id="asset-selector" class="glass-input">
+                            <option value="BTC" data-price="65000">Bitcoin (BTC)</option>
+                            <option value="ETH" data-price="3500">Ethereum (ETH)</option>
+                            <option value="SOL" data-price="145">Solana (SOL)</option>
+                            <option value="TSLA" data-price="175">Tesla (TSLA)</option>
+                            <option value="AAPL" data-price="182">Apple (AAPL)</option>
+                        </select>
+                    </div>
+                    <div class="trade-info">
+                        <div class="price-box">
+                            <span class="label">Current Price</span>
+                            <span id="current-price-display" class="price highlight-glow">$65,000.00</span>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Quantity</label>
+                        <input type="number" id="trade-quantity" class="glass-input" placeholder="0.00" min="0.01" step="0.01">
+                    </div>
+                    <div class="trade-summary">
+                        <div class="summary-row">
+                            <span>Total Cost</span>
+                            <span id="order-total" class="value">$0.00</span>
+                        </div>
+                    </div>
+                    <div class="trade-actions">
+                        <button class="btn success-btn full-width" onclick="executeTrade('buy')">Buy Asset</button>
+                        <button class="btn danger-btn full-width" onclick="executeTrade('sell')">Sell Asset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="markets" class="market-ticker">
+        <div class="ticker-wrapper">
+            <div class="ticker-content" id="price-ticker">
+                <!-- Prices injected by JS -->
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-header centered">
+                <h2 class="reveal">Powering Advanced <span class="gradient-text">Strategies</span></h2>
+                <p class="reveal">Built for both institutional investors and retail traders who demand the best
+                    performance.</p>
+            </div>
+            <div class="feature-grid">
+                <div class="feature-card glass reveal">
+                    <div class="feature-icon">📊</div>
+                    <h3>Advanced Analytics</h3>
+                    <p>Real-time technical indicators, sentiment analysis, and order flow visualization at your
+                        fingertips.</p>
+                </div>
+                <div class="feature-card glass reveal">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Algo-Trading Hub</h3>
+                    <p>Deploy your own Python scripts or use our library of pre-built institutional-grade trading bots.
+                    </p>
+                </div>
+                <div class="feature-card glass reveal">
+                    <div class="feature-icon">📱</div>
+                    <h3>Universal Access</h3>
+                    <p>Seamlessly trade across mobile, desktop, and tablet with a synchronized low-latency experience.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="insights" class="insights-section">
+        <div class="container">
+            <div class="section-header centered">
+                <h2 class="reveal">Market <span class="gradient-text">Intelligence</span></h2>
+                <p class="reveal">Comprehensive analysis covering NSE/BSE performance and global economic benchmarks.
+                </p>
+            </div>
+
+            <!-- Global Indices Ticker -->
+            <div class="tv-ticker-wrap reveal mb-4">
+                <div class="tradingview-widget-container">
+                    <div class="tradingview-widget-container__widget"></div>
+                    <script type="text/javascript"
+                        src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+                            {
+                                "symbols": [
+                                    { "proName": "FOREXCOM:SPX500", "title": "S&P 500" },
+                                    { "proName": "FOREXCOM:NSXUSD", "title": "US Tech 100" },
+                                    { "proName": "FX_IDC:INRUSD", "title": "USD/INR" },
+                                    { "proName": "INDEX:NIFTY", "title": "NIFTY 50" },
+                                    { "proName": "INDEX:SENSEX", "title": "SENSEX" },
+                                    { "proName": "INDEX:DXY", "title": "US Dollar Index" }
+                                ],
+                                    "showSymbolLogo": true,
+                                        "colorTheme": "dark",
+                                            "isTransparent": true,
+                                                "displayMode": "adaptive",
+                                                    "locale": "en"
+                            }
+                        </script>
+                </div>
+            </div>
+
+            <div class="insights-grid">
+                <!-- ROW 1: Technicals & Economic Status -->
+                <div class="insight-card glass reveal">
+                    <h3>Technical Analysis</h3>
+                    <div class="tv-widget-box h-400">
+                        <div class="tradingview-widget-container">
+                            <div class="tradingview-widget-container__widget"></div>
+                            <script type="text/javascript"
+                                src="https://s3.tradingview.com/external-embedding/embed-widget-technical-analysis.js"
+                                async>
+                                    {
+                                        "interval": "1D",
+                                            "width": "100%",
+                                                "isTransparent": true,
+                                                    "height": "100%",
+                                                        "symbol": "NSE:NIFTY",
+                                                            "showIntervalTabs": true,
+                                                                "displayMode": "single",
+                                                                    "locale": "en",
+                                                                        "colorTheme": "dark"
+                                    }
+                                </script>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-card glass reveal">
+                    <h3>Market Valuation & Economy</h3>
+                    <div class="economy-stats">
+                        <div class="india-stat-card">
+                            <div class="stat-header">
+                                <span class="flag">🇮🇳</span>
+                                <h4>NSE/BSE Benchmarks</h4>
+                            </div>
+                            <div class="stat-body">
+                                <div class="stat-row">
+                                    <span class="label">NIFTY 50 PE Ratio</span>
+                                    <span class="value">22.84</span>
+                                </div>
+                                <div class="progress-bar-small">
+                                    <div class="fill" style="width: 65%;"></div>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="label">Market Cap / GDP </span>
+                                    <span class="value highlight-warning">103.2%</span>
+                                </div>
+                                <div class="stat-row">
+                                    <span class="label">Total Mcap (BSE)</span>
+                                    <span class="value">$4.5 Trillion</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Analysis Tool Section -->
+                        <div class="analysis-tool-box glass-accent p-3 reveal">
+                            <h5>Valuation Intelligence</h5>
+                            <ul class="tool-specs">
+                                <li><strong>Buffett Indicator:</strong> Overvalued (>100%)</li>
+                                <li><strong>Earnings Yield:</strong> 4.3%</li>
+                                <li><strong>Dividend Yield:</strong> 1.2%</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ROW 2: Global Markets & NSE Overview -->
+                <div class="insight-card glass reveal">
+                    <h3>NSE Symbol Performance</h3>
+                    <div class="tv-widget-box h-300">
+                        <div class="tradingview-widget-container">
+                            <div class="tradingview-widget-container__widget"></div>
+                            <script type="text/javascript"
+                                src="https://s3.tradingview.com/external-embedding/embed-widget-hotlists.js" async>
+                                    {
+                                        "colorTheme": "dark",
+                                            "dateRange": "12M",
+                                                "exchange": "NSE",
+                                                    "showChart": true,
+                                                        "locale": "en",
+                                                            "largeChartHeight": 312,
+                                                                "isTransparent": true,
+                                                                    "showSymbolLogo": true,
+                                                                        "showFloatingTooltip": false,
+                                                                            "width": "100%",
+                                                                                "height": "100%"
+                                    }
+                                </script>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="insight-card glass reveal">
+                    <h3>Global Market Heatmap</h3>
+                    <div class="tv-widget-box h-300">
+                        <div class="tradingview-widget-container">
+                            <div class="tradingview-widget-container__widget"></div>
+                            <script type="text/javascript"
+                                src="https://s3.tradingview.com/external-embedding/embed-widget-stock-heatmap.js" async>
+                                    {
+                                        "exchanges": [],
+                                            "dataSource": "S_P_500",
+                                                "grouping": "sector",
+                                                    "blockSize": "market_cap_basic",
+                                                        "blockColor": "change",
+                                                            "locale": "en",
+                                                                "symbolUrl": "",
+                                                                    "colorTheme": "dark",
+                                                                        "hasTopBar": false,
+                                                                            "isTransparent": true,
+                                                                                "hasSymbolTooltip": true,
+                                                                                    "width": "100%",
+                                                                                        "height": "100%"
+                                    }
+                                </script>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cta" class="cta-section">
+        <div class="container">
+            <div class="cta-card glass-glow">
+                <h2>Ready to redefine your trading?</h2>
+                <p>Join over 500,000 traders globally and start your journey today.</p>
+                <div class="cta-btns">
+                    <button class="btn highlight">Open Free Account</button>
+                    <span class="cta-hint">No credit card required.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <div class="logo">
+                    <span class="logo-icon">▲</span>
+                    <span class="logo-text">Nex<span>Trade</span></span>
+                </div>
+                <p>The world's most advanced decentralized trading platform for the modern era.</p>
+            </div>
+            <div class="footer-links">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a href="#">Exchange</a></li>
+                    <li><a href="#">Leverage</a></li>
+                    <li><a href="#">API</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Social</h4>
+                <div class="social-icons">
+                    <a href="#">𝕏</a>
+                    <a href="#">📸</a>
+                    <a href="#">💬</a>
+                </div>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 NexTrade Global. All rights reserved.</p>
+            <div class="legal-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="register-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-btn" onclick="toggleModal('register-modal')">&times;</span>
+            <div class="modal-body">
+                <h2>Join <span class="gradient-text">NexTrade</span></h2>
+                <p>Create your professional account in seconds.</p>
+                <form id="register-form">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" placeholder="John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn primary full-width">Create Account</button>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="javascript:void(0)"
+                        onclick="toggleModal('register-modal'); toggleModal('login-modal')">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="login-modal" class="modal">
+        <div class="modal-content glass">
+            <span class="close-btn" onclick="toggleModal('login-modal')">&times;</span>
+            <div class="modal-body">
+                <h2>Welcome <span class="gradient-text">Back</span></h2>
+                <p>Enter your credentials to access your dashboard.</p>
+                <form id="login-form">
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="••••••••" required>
+                    </div>
+                    <button type="submit" class="btn primary full-width">Login</button>
+                </form>
+                <p class="auth-switch">Don't have an account? <a href="javascript:void(0)"
+                        onclick="toggleModal('login-modal'); toggleModal('register-modal')">Register</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- NexAI Chat Support Widget -->
+    <div id="ai-chat-widget" class="ai-widget-container">
+        <button id="ai-toggle" class="ai-fab shadow-glow" onclick="toggleChat()">
+            <span class="ai-icon">✨</span>
+        </button>
+        <div id="ai-chat-window" class="ai-window glass">
+            <div class="ai-header">
+                <div class="ai-avatar-group">
+                    <div class="ai-avatar">AI</div>
+                    <div class="ai-status-group">
+                        <span class="ai-name">NexAI Assistant</span>
+                        <span class="ai-status">online</span>
+                    </div>
+                </div>
+                <button class="close-chat" onclick="toggleChat()">&times;</button>
+            </div>
+            <div class="ai-messages" id="chat-messages">
+                <div class="message system">
+                    Welcome to NexTrade Intelligence. How can I assist with your market analysis today?
+                </div>
+            </div>
+            <div class="ai-input-area">
+                <input type="text" id="user-msg" placeholder="Ask NexAI anything..."
+                    onkeypress="handleChatEnter(event)">
+                <button onclick="sendUserMsg()" class="btn-send">➤</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="main.js"></script>
+</body>
+
+</html>
